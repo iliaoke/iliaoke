@@ -41,19 +41,6 @@
 
 <br />
 
-- **💻 编程语言与脚本**：
-  <img src="https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/-Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin" />
-  <img src="https://img.shields.io/badge/-Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
-  <img src="https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/-C%20%2F%20C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C/C++" />
-  <img src="https://img.shields.io/badge/-Dart-0175C2?style=flat-square&logo=dart&logoColor=white" alt="Dart" />
-  <img src="https://img.shields.io/badge/-Shell%20%2F%20Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" alt="Shell" />
-  <img src="https://img.shields.io/badge/-HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/-CSS3-1572B6?style=flat-square&logo=css&logoColor=white" alt="CSS3" />
-  <img src="https://img.shields.io/badge/-Markdown-000000?style=flat-square&logo=markdown&logoColor=white" alt="Markdown" />
-
 - **📱 Android、内核与编译链**：
   <img src="https://img.shields.io/badge/-Android%20SDK-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android" />
   <img src="https://img.shields.io/badge/-Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter" />
@@ -163,12 +150,9 @@
 | :--- | :--- | :--- |
 | 🤖 [**AutoGlm**](https://github.com/iliaoke/AutoGlm) | `Kotlin` `Chaquopy` `Python` `AI` | 通过 Chaquopy 将 Python AI GUI Agent 嵌入 Android 原生应用，实现手机端操控自动化 |
 | 🌐 [**page-agent**](https://github.com/iliaoke/page-agent) | `JavaScript` `Browser Agent` | 面向网页端交互与 DOM 自动化的浏览器 AI Agent 改进实践 |
-| 🔐 [**oauth-woker**](https://github.com/iliaoke/oauth-woker) | `Cloudflare Workers` `OAuth 2.0` | 基于 Serverless 架构设计的轻量级 GitHub OAuth 认证回调服务 |
 | 📦 [**Download-Helper**](https://github.com/iliaoke/Download-Helper) | `GitHub Actions` `CI/CD` | 利用 GitHub Actions 云端网络环境下载高网络要求的大文件，自动分卷并发布至 Releases 中转下载 |
 | 🔧 [**KernelPatch-action**](https://github.com/iliaoke/KernelPatch-action) | `Python` `Kernel` `Actions` | 基于 GitHub Actions 的 Android 内核 / KernelPatch 自动化修补与构建工作流 |
-| 🐧 [**patch-kernelsu-for-boot**](https://github.com/iliaoke/patch-kernelsu-for-boot) | `Python` `KernelSU` `LKM` | 面向 `boot.img` 的 KernelSU 自动化修补构建脚本与云端工作流 |
 | ✍️ [**BlogWriter**](https://github.com/iliaoke/BlogWriter) | `Kotlin` `Android` `Blog` | 专为个人静态博客打造的移动端写作与发布客户端 |
-| 🔍 [**IndexNow-Action**](https://github.com/iliaoke/IndexNow-Action) | `Shell` `SEO` `Actions` | 站点更新后自动向搜索引擎推送 IndexNow URL 索引的 GitHub Action |
 
 ---
 
@@ -184,18 +168,6 @@
 <!-- BLOG-POST-LIST:END -->
 
 > 📖 查看更多技术笔记与折腾记录 👉 [**blog.liao-ke.com**](https://blog.liao-ke.com)
-
----
-
-### 🏆 GitHub 资料奖杯 / Profile Trophies
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/trophy-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/trophy-light.svg" />
-    <img alt="GitHub Trophies" src="https://raw.githubusercontent.com/iliaoke/iliaoke/output/trophy-light.svg" width="100%" />
-  </picture>
-</div>
 
 ---
 
@@ -215,17 +187,9 @@
   </picture>
 </div>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=iliaoke&theme=tokyonight&hide_border=true&locale=zh_Hans" />
-    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=iliaoke&theme=default&hide_border=true&locale=zh_Hans" />
-    <img height="155" alt="连续贡献统计" src="https://streak-stats.demolab.com/?user=iliaoke&theme=default&hide_border=true&locale=zh_Hans" />
-  </picture>
-</div>
-
 ---
 
-### 👾 贡献吃豆人 & 3D 统计 / Pac-Man Contribution & 3D Calendar
+### 👾 贡献吃豆人 / Pac-Man Contribution Graph
 
 <div align="center">
   <picture>
@@ -233,25 +197,7 @@
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/pacman-contribution-graph.svg" />
     <img alt="Pac-Man contribution graph animation" src="https://raw.githubusercontent.com/iliaoke/iliaoke/output/pacman-contribution-graph.svg" width="100%" />
   </picture>
-  <br /><br />
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/profile-night-rainbow.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/profile-season-animate.svg" />
-    <img alt="GitHub 3D Contribution Calendar" src="https://raw.githubusercontent.com/iliaoke/iliaoke/output/profile-season-animate.svg" width="85%" />
-  </picture>
 </div>
-
-<details>
-  <summary>⚔️ <b>点击展开：凡人修仙传境界卡</b></summary>
-  <br />
-  <div align="center">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-immortality.vercel.app/api?username=iliaoke&theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://github-immortality.vercel.app/api?username=iliaoke&theme=light" />
-      <img alt="LIAO KE的仙途" src="https://github-immortality.vercel.app/api?username=iliaoke&theme=light" width="85%" />
-    </picture>
-  </div>
-</details>
 
 <!-- 动态渐变波浪页脚 (Capsule Render) -->
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:3B82F6%2C100:8B5CF6&height=110&section=footer" alt="Footer" />
