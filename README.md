@@ -134,7 +134,7 @@
 
 ### 📝 最新博客文章 / Latest Blog Posts
 
-<!-- 由 .github/workflows/blog-post-workflow.yml 定时从 https://blog.liao-ke.com/rss.xml 自动同步 -->
+<!-- 由 .github/workflows/main.yml 定时从 https://blog.liao-ke.com/rss.xml 自动同步 -->
 <!-- BLOG-POST-LIST:START -->
 - [方案分析 |最简单的单域名cloudflare站点自动国内外分流+优选ip/域名的方法](https://blog.liao-ke.com/posts/cloudflare-geodns-split-routing/)
 - [开发日记 | APatch越狱模式的加载与模块功能的完善日记](https://blog.liao-ke.com/posts/apatch-jailbreak-mode-improvement/)
@@ -161,7 +161,7 @@
 
 ### 📊 GitHub 统计总览 / GitHub Stats
 
-<!-- 静态 SVG 资产统一由 .github/workflows/generate-assets.yml 生成至 output 分支 -->
+<!-- 静态 SVG 资产统一由 .github/workflows/main.yml 生成至 output 分支 -->
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/github-stats-cn-dark.svg" />
@@ -185,13 +185,13 @@
 
 ---
 
-### 🐍 贡献贪吃蛇 & 3D 统计 / Contribution Snake & 3D Calendar
+### 👾 贡献吃豆人 & 3D 统计 / Pac-Man Contribution & 3D Calendar
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/github-contribution-grid-snake.svg" />
-    <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/iliaoke/iliaoke/output/github-contribution-grid-snake.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/pacman-contribution-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/pacman-contribution-graph.svg" />
+    <img alt="Pac-Man contribution graph animation" src="https://raw.githubusercontent.com/iliaoke/iliaoke/output/pacman-contribution-graph.svg" width="100%" />
   </picture>
 </div>
 
@@ -212,3 +212,6 @@
     </picture>
   </div>
 </details>
+
+<!-- 动态渐变波浪页脚 (Capsule Render) -->
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:3B82F6%2C100:8B5CF6&height=110&section=footer" alt="Footer" />

@@ -1,34 +1,48 @@
-name: Generate Profile SVG Assets
+name: Profile Automation
 
 on:
-  # 每 12 小时自动更新所有静态 SVG 资产（贪吃蛇、3D 贡献日历、中文统计卡、奖杯墙）
+  # 每 6 小时自动同步最新博客文章并刷新所有静态 SVG 资产（吃豆人、3D 贡献日历、中文统计卡、奖杯墙）
   schedule:
-    - cron: "0 */12 * * *"
-  # 支持手动触发
+    - cron: "0 */6 * * *"
+  # 支持在 Actions 页面手动触发
   workflow_dispatch:
-  # 仅在工作流自身变更并推送到 main 时自动触发（避免日常修改 README 文本时重复重跑）
+  # 仅在主工作流文件自身变更并推送到 main 时自动触发
   push:
     branches:
       - main
     paths:
-      - ".github/workflows/generate-assets.yml"
+      - ".github/workflows/main.yml"
+
+permissions:
+  contents: write
 
 jobs:
-  generate:
+  sync-blog:
+    name: Update README with latest blog posts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@main
+
+      - name: Pull latest posts from blog.liao-ke.com
+        uses: gautamkrishnar/blog-post-workflow@master
+        with:
+          feed_list: "https://blog.liao-ke.com/rss.xml"
+          max_post_count: "5"
+          commit_message: "chore: update latest blog posts in README"
+
+  generate-assets:
     name: Build & deploy all profile SVGs to output branch
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     timeout-minutes: 10
-
     steps:
-      - name: Generate Contribution Grid Snake SVGs
-        uses: Platane/snk/svg-only@main
+      - name: Generate Pac-Man Contribution Graph SVGs
+        uses: abozanona/pacman-contribution-graph@main
         with:
           github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+          github_token: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          games: "pacman"
 
       - name: Generate 3D Contribution Calendar SVGs
         uses: yoshi389111/github-profile-3d-contrib@main
