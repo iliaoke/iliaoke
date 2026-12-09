@@ -2,7 +2,7 @@
 
 <!-- 动态打字特效 (Typing SVG) -->
 <a href="https://blog.liao-ke.com">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3000&pause=1000&color=3B82F6&center=true&vCenter=true&width=720&lines=Hi+there+%F0%9F%91%8B,+I'm+LIAO+KE;HUTB+Student+%26+Curious Technologist+%F0%9F%9A%80;Android+%26+Kernel+%7C+OpenWrt+%7C+Serverless;%E8%AE%B0%E5%BD%95%E7%94%9F%E6%B4%BB%EF%BC%8C%E5%88%86%E4%BA%AB%E6%8A%80%E6%9C%AF+@+blog.liao-ke.com" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3000&pause=1000&color=3B82F6&center=true&vCenter=true&width=720&lines=Hi+there+%F0%9F%91%8B,+I'm+LIAO+KE;HUTB+Student+%26+Curious+Technologist+%F0%9F%9A%80;Android+%26+Kernel+%7C+OpenWrt+%7C+Serverless;%E8%AE%B0%E5%BD%95%E7%94%9F%E6%B4%BB%EF%BC%8C%E5%88%86%E4%BA%AB%E6%8A%80%E6%9C%AF+@+blog.liao-ke.com" alt="Typing SVG" />
 </a>
 
 <p>
