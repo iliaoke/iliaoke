@@ -174,9 +174,9 @@
     </picture>
     <br /><br />
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/immortality-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/immortality-light.svg" />
-      <img alt="LIAO KE的仙途" src="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/immortality-light.svg" width="85%" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://github-immortality.vercel.app/api?username=iliaoke&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://github-immortality.vercel.app/api?username=iliaoke&theme=light" />
+      <img alt="LIAO KE的仙途" src="https://github-immortality.vercel.app/api?username=iliaoke&theme=light" width="85%" />
     </picture>
   </div>
 </details>
