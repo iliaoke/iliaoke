@@ -76,7 +76,7 @@
 
 <!-- 由 .github/workflows/blog-post-workflow.yml 定时从 https://blog.liao-ke.com/rss.xml 自动同步 -->
 <!-- BLOG-POST-LIST:START -->
-- [方案分析 | 最简单的单域名cloudflare站点自动国内外分流+优选ip/域名的方法](https://blog.liao-ke.com/posts/cloudflare-geodns-split-routing/)
+- [方案分析 |最简单的单域名cloudflare站点自动国内外分流+优选ip/域名的方法](https://blog.liao-ke.com/posts/cloudflare-geodns-split-routing/)
 - [开发日记 | APatch越狱模式的加载与模块功能的完善日记](https://blog.liao-ke.com/posts/apatch-jailbreak-mode-improvement/)
 - [学习笔记 | 利用cloudflare邮件路由功能实现自己域名的无限马甲邮箱](https://blog.liao-ke.com/posts/cloudflare-unlimited-alias-email/)
 - [学习笔记 | 最简单的绕过校园网多设备热点检测方案（改良版）](https://blog.liao-ke.com/posts/bypass-campus-wifi-pro/)
