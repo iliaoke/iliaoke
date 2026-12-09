@@ -145,12 +145,27 @@ jobs:
           deno run -A render-trophy.ts
 
       - name: Generate Cultivation Immortality SVGs locally (Light & Dark)
+        continue-on-error: true
         env:
+          CUSTOM_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN }}
           GITHUB_PAT_1: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
           OWNER: ${{ github.repository_owner }}
         run: |
-          git clone --depth 1 https://github.com/IceEnd/github-immortality.git /tmp/immortality
+          git clone --no-checkout --depth 1 https://github.com/IceEnd/github-immortality.git /tmp/immortality
           cd /tmp/immortality
+          git checkout HEAD -- src tsconfig.json
+          if [ -z "$CUSTOM_TOKEN" ]; then
+            # 使用内置 GITHUB_TOKEN 时关闭未使用的 Discussions 查询，避免触发权限不足
+            node -e '
+              const fs = require("fs");
+              const p = "/tmp/immortality/src/fetchers/stats.ts";
+              const src = fs.readFileSync(p, "utf8")
+                .replace(/includeDiscussions:\s*true/g, "includeDiscussions: false")
+                .replace(/includeDiscussionsAnswers:\s*true/g, "includeDiscussionsAnswers: false");
+              fs.writeFileSync(p, src);
+            '
+          fi
+          npm init -y
           npm install axios word-wrap tsx --ignore-scripts --no-audit --no-fund
 
           cat << 'EOF' > render-immortality.ts
