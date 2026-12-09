@@ -151,9 +151,9 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/trophy-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/trophy-light.svg" />
-    <img alt="GitHub Trophies" src="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/trophy-light.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/trophy-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/trophy-light.svg" />
+    <img alt="GitHub Trophies" src="https://raw.githubusercontent.com/iliaoke/iliaoke/output/trophy-light.svg" width="100%" />
   </picture>
 </div>
 
@@ -161,17 +161,17 @@
 
 ### 📊 GitHub 统计总览 / GitHub Stats
 
-<!-- 简体中文统计卡片由 .github/workflows/profile-cards.yml 本地生成至 profile-cards 分支 -->
+<!-- 静态 SVG 资产统一由 .github/workflows/generate-assets.yml 生成至 output 分支 -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/github-stats-cn-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/github-stats-cn-light.svg" />
-    <img height="165" alt="LIAO KE 的 GitHub 统计数据" src="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/github-stats-cn-light.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/github-stats-cn-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/github-stats-cn-light.svg" />
+    <img height="165" alt="LIAO KE 的 GitHub 统计数据" src="https://raw.githubusercontent.com/iliaoke/iliaoke/output/github-stats-cn-light.svg" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/top-langs-cn-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/top-langs-cn-light.svg" />
-    <img height="165" alt="最常用的语言" src="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/top-langs-cn-light.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/top-langs-cn-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/top-langs-cn-light.svg" />
+    <img height="165" alt="最常用的语言" src="https://raw.githubusercontent.com/iliaoke/iliaoke/output/top-langs-cn-light.svg" />
   </picture>
 </div>
 
@@ -182,13 +182,6 @@
     <img height="155" alt="连续贡献统计" src="https://streak-stats.demolab.com/?user=iliaoke&theme=default&hide_border=true&locale=zh_Hans" />
   </picture>
 </div>
-
-<!-- 如已在仓库 Settings -> Secrets 中添加 METRICS_TOKEN，可取消下方注释展示 Metrics 全景卡片 -->
-<!--
-<div align="center">
-  <img alt="Metrics" src="/github-metrics.svg" />
-</div>
--->
 
 ---
 
@@ -207,9 +200,9 @@
   <br />
   <div align="center">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-3d/profile-night-rainbow.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-3d/profile-season-animate.svg" />
-      <img alt="GitHub 3D Contribution Calendar" src="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-3d/profile-season-animate.svg" width="85%" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/profile-night-rainbow.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/profile-season-animate.svg" />
+      <img alt="GitHub 3D Contribution Calendar" src="https://raw.githubusercontent.com/iliaoke/iliaoke/output/profile-season-animate.svg" width="85%" />
     </picture>
     <br /><br />
     <picture>

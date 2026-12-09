@@ -1,27 +1,46 @@
-name: Generate Profile Stats & Trophy Cards
+name: Generate Profile SVG Assets
 
 on:
-  # 每 12 小时自动更新一次所有统计卡片与奖杯 SVG
+  # 每 12 小时自动更新所有静态 SVG 资产（贪吃蛇、3D 贡献日历、中文统计卡、奖杯墙）
   schedule:
     - cron: "0 */12 * * *"
   # 支持手动触发
   workflow_dispatch:
-  # 推送到 main 分支时自动生成
+  # 仅在工作流自身变更并推送到 main 时自动触发（避免日常修改 README 文本时重复重跑）
   push:
     branches:
       - main
+    paths:
+      - ".github/workflows/generate-assets.yml"
 
 jobs:
-  generate-cards:
-    name: Build static SVG cards locally
+  generate:
+    name: Build & deploy all profile SVGs to output branch
     runs-on: ubuntu-latest
     permissions:
       contents: write
     timeout-minutes: 10
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@main
+      - name: Generate Contribution Grid Snake SVGs
+        uses: Platane/snk/svg-only@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
+      - name: Generate 3D Contribution Calendar SVGs
+        uses: yoshi389111/github-profile-3d-contrib@main
+        env:
+          GITHUB_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Copy used 3D SVGs into dist
+        run: |
+          mkdir -p dist
+          cp profile-3d-contrib/profile-night-rainbow.svg dist/
+          cp profile-3d-contrib/profile-season-animate.svg dist/
 
       - name: Setup latest LTS Node.js
         uses: actions/setup-node@main
@@ -31,7 +50,7 @@ jobs:
       - name: Setup latest Deno
         uses: denoland/setup-deno@main
 
-      - name: Generate Simplified Chinese GitHub Stats & Top Languages SVGs locally
+      - name: Generate Simplified Chinese GitHub Stats & Top Languages SVGs
         env:
           CUSTOM_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN }}
           PAT_1: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
@@ -40,7 +59,6 @@ jobs:
           git clone --depth 1 https://github.com/anuraghazra/github-readme-stats.git /tmp/grs
           cd /tmp/grs
           if [ -z "$CUSTOM_TOKEN" ]; then
-            # GitHub GraphQL 在内置 GITHUB_TOKEN 下要求 repositoriesContributedTo 显式声明 privacy: PUBLIC，并移除 Discussions 字段
             node -e '
               const fs = require("fs");
               const p = "/tmp/grs/src/fetchers/stats.js";
@@ -64,7 +82,7 @@ jobs:
           import { renderStatsCard } from "./src/cards/stats.js";
           import { calculateRank } from "./src/calculateRank.js";
 
-          const outDir = path.resolve(process.env.GITHUB_WORKSPACE, "profile-summary-card-output");
+          const outDir = path.resolve(process.env.GITHUB_WORKSPACE, "dist");
           fs.mkdirSync(outDir, { recursive: true });
           const username = process.env.OWNER;
           const token = process.env.PAT_1 || "";
@@ -176,7 +194,7 @@ jobs:
 
           node render-local.mjs
 
-      - name: Generate GitHub Profile Trophies SVGs locally via Deno
+      - name: Generate GitHub Profile Trophies SVGs via Deno
         env:
           GITHUB_TOKEN1: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN2: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
@@ -188,7 +206,7 @@ jobs:
           cat << 'EOF' > render-trophy.ts
           import handler from "./api/index.ts";
 
-          const outDir = `${Deno.env.get("GITHUB_WORKSPACE")}/profile-summary-card-output`;
+          const outDir = `${Deno.env.get("GITHUB_WORKSPACE")}/dist`;
           await Deno.mkdir(outDir, { recursive: true });
           const username = Deno.env.get("OWNER")!;
 
@@ -202,10 +220,10 @@ jobs:
 
           deno run -A render-trophy.ts
 
-      - name: Push all generated card SVGs to profile-cards branch
+      - name: Deploy all 10 profile SVGs to output branch
         uses: crazy-max/ghaction-github-pages@dev
         with:
-          target_branch: profile-cards
-          build_dir: profile-summary-card-output
+          target_branch: output
+          build_dir: dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
