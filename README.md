@@ -9,7 +9,6 @@
   <a href="https://blog.liao-ke.com"><img src="https://img.shields.io/badge/Blog-blog.liao--ke.com-FF5722?style=flat-square&logo=astro&logoColor=white" alt="Blog" /></a>
   <a href="https://blog.liao-ke.com/rss.xml"><img src="https://img.shields.io/badge/RSS-%E8%AE%A2%E9%98%85%E6%9B%B4%E6%96%B0-FFA500?style=flat-square&logo=rss&logoColor=white" alt="RSS" /></a>
   <img src="https://img.shields.io/badge/School-HUTB-2563EB?style=flat-square" alt="HUTB" />
-  <img src="https://img.shields.io/badge/Location-Changsha%2C%20China-10B981?style=flat-square" alt="Location" />
   <a href="https://qm.qq.com/q/cIB4E2ldFC"><img src="https://img.shields.io/badge/QQ-Contact%20Me-12B7F5?style=flat-square&logo=tencentqq&logoColor=white" alt="QQ" /></a>
   <img src="https://visitor-badge.laobi.icu/badge?page_id=iliaoke.iliaoke&left_color=555555&right_color=3B82F6&left_text=Visitors" alt="Visitors" />
 </p>
