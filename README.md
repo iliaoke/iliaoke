@@ -193,18 +193,18 @@
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/pacman-contribution-graph.svg" />
     <img alt="Pac-Man contribution graph animation" src="https://raw.githubusercontent.com/iliaoke/iliaoke/output/pacman-contribution-graph.svg" width="100%" />
   </picture>
+  <br /><br />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/profile-night-rainbow.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/profile-season-animate.svg" />
+    <img alt="GitHub 3D Contribution Calendar" src="https://raw.githubusercontent.com/iliaoke/iliaoke/output/profile-season-animate.svg" width="85%" />
+  </picture>
 </div>
 
 <details>
-  <summary>🧊 <b>点击展开：GitHub 3D 贡献日历 & 凡人修仙传境界卡</b></summary>
+  <summary>⚔️ <b>点击展开：凡人修仙传境界卡</b></summary>
   <br />
   <div align="center">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/profile-night-rainbow.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/profile-season-animate.svg" />
-      <img alt="GitHub 3D Contribution Calendar" src="https://raw.githubusercontent.com/iliaoke/iliaoke/output/profile-season-animate.svg" width="85%" />
-    </picture>
-    <br /><br />
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://github-immortality.vercel.app/api?username=iliaoke&theme=dark" />
       <source media="(prefers-color-scheme: light)" srcset="https://github-immortality.vercel.app/api?username=iliaoke&theme=light" />
