@@ -39,11 +39,13 @@ jobs:
         run: |
           git clone --branch release --depth 1 https://github.com/vn7n24fzkq/github-profile-summary-cards.git /tmp/summary-cards
           if [ -z "$CUSTOM_TOKEN" ]; then
-            # 使用内置 GITHUB_TOKEN 时移除 GraphQL 中的 email 字段，避免触发 INSUFFICIENT_SCOPES
+            # 使用内置 GITHUB_TOKEN 时移除 GraphQL 中的 author{email} 与 email 字段，避免权限不足或空选择集语法错误
             node -e '
               const fs = require("fs");
               const p = "/tmp/summary-cards/dist/index.js";
-              const src = fs.readFileSync(p, "utf8").replace(/\n([ \t]+)email\r?\n/g, "\n");
+              const src = fs.readFileSync(p, "utf8")
+                .replace(/author\s*\{\s*email\s*\}/g, "")
+                .replace(/\r?\n[ \t]+email(?=\r?\n)/g, "");
               fs.writeFileSync(p, src);
             '
             export GITHUB_TOKEN="$FALLBACK_TOKEN"
@@ -66,11 +68,24 @@ jobs:
 
       - name: Generate Classic GitHub Stats & Top Languages SVGs locally
         env:
+          CUSTOM_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN }}
           PAT_1: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
           OWNER: ${{ github.repository_owner }}
         run: |
           git clone --depth 1 https://github.com/anuraghazra/github-readme-stats.git /tmp/grs
           cd /tmp/grs
+          if [ -z "$CUSTOM_TOKEN" ]; then
+            # GitHub GraphQL 在解析阶段就会校验字段权限（早于 @include），使用内置 GITHUB_TOKEN 时移除 Discussions 字段
+            node -e '
+              const fs = require("fs");
+              const p = "/tmp/grs/src/fetchers/stats.js";
+              const src = fs.readFileSync(p, "utf8")
+                .replace(/,\s*\$includeDiscussions:\s*Boolean!\s*,\s*\$includeDiscussionsAnswers:\s*Boolean!/g, "")
+                .replace(/repositoryDiscussions\s*@include\(if:\s*\$includeDiscussions\)\s*\{\s*totalCount\s*\}/g, "")
+                .replace(/repositoryDiscussionComments\(onlyAnswers:\s*true\)\s*@include\(if:\s*\$includeDiscussionsAnswers\)\s*\{\s*totalCount\s*\}/g, "");
+              fs.writeFileSync(p, src);
+            '
+          fi
           npm install --omit=dev --ignore-scripts --no-audit --no-fund
 
           cat << 'EOF' > render-local.mjs
@@ -155,13 +170,14 @@ jobs:
           cd /tmp/immortality
           git checkout HEAD -- src tsconfig.json
           if [ -z "$CUSTOM_TOKEN" ]; then
-            # 使用内置 GITHUB_TOKEN 时关闭未使用的 Discussions 查询，避免触发权限不足
+            # GitHub GraphQL 在解析阶段就会校验字段权限（早于 @include），直接从 GraphQL 查询定义中移除 Discussions 字段与变量声明
             node -e '
               const fs = require("fs");
-              const p = "/tmp/immortality/src/fetchers/stats.ts";
+              const p = "/tmp/immortality/src/graphql/index.ts";
               const src = fs.readFileSync(p, "utf8")
-                .replace(/includeDiscussions:\s*true/g, "includeDiscussions: false")
-                .replace(/includeDiscussionsAnswers:\s*true/g, "includeDiscussionsAnswers: false");
+                .replace(/,\s*\$includeDiscussions:\s*Boolean!\s*,\s*\$includeDiscussionsAnswers:\s*Boolean!/g, "")
+                .replace(/repositoryDiscussions\s*@include\(if:\s*\$includeDiscussions\)\s*\{\s*totalCount\s*\}/g, "")
+                .replace(/repositoryDiscussionComments\(onlyAnswers:\s*true\)\s*@include\(if:\s*\$includeDiscussionsAnswers\)\s*\{\s*totalCount\s*\}/g, "");
               fs.writeFileSync(p, src);
             '
           fi
@@ -176,11 +192,18 @@ jobs:
 
           async function run() {
             const outDir = path.resolve(process.env.GITHUB_WORKSPACE!, "profile-summary-card-output");
+            fs.mkdirSync(outDir, { recursive: true });
             const stats = await fetchStats(process.env.OWNER!);
-            fs.writeFileSync(path.join(outDir, "immortality-light.svg"), renderStatsCard(stats, "light"));
-            fs.writeFileSync(path.join(outDir, "immortality-dark.svg"), renderStatsCard(stats, "dark"));
+            const lightSvg = renderStatsCard(stats, "light");
+            const darkSvg = renderStatsCard(stats, "dark");
+            fs.writeFileSync(path.join(outDir, "immortality-light.svg"), lightSvg);
+            fs.writeFileSync(path.join(outDir, "immortality-dark.svg"), darkSvg);
+            console.log(`Generated immortality SVGs: light=${lightSvg.length}B, dark=${darkSvg.length}B`);
           }
-          run();
+          run().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
           EOF
 
           npx tsx render-immortality.ts
