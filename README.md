@@ -161,46 +161,25 @@
 
 ### 📊 GitHub 统计总览 / GitHub Stats
 
-<!-- 所有统计卡片均由 .github/workflows/profile-cards.yml 本地生成至 profile-cards 分支，零第三方 Vercel 依赖 -->
+<!-- 简体中文统计卡片由 .github/workflows/profile-cards.yml 本地生成至 profile-cards 分支 -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/github-stats-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/github-stats-light.svg" />
-    <img height="165" alt="LIAO KE's GitHub Stats" src="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/github-stats-light.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/github-stats-cn-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/github-stats-cn-light.svg" />
+    <img height="165" alt="LIAO KE 的 GitHub 统计数据" src="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/github-stats-cn-light.svg" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/top-langs-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/top-langs-light.svg" />
-    <img height="165" alt="Top Languages" src="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/top-langs-light.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/top-langs-cn-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/top-langs-cn-light.svg" />
+    <img height="165" alt="最常用的语言" src="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/top-langs-cn-light.svg" />
   </picture>
 </div>
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/tokyonight/2-most-commit-language.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/default/2-most-commit-language.svg" />
-    <img height="165" alt="Most Commit Language" src="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/default/2-most-commit-language.svg" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/tokyonight/4-productive-time.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/default/4-productive-time.svg" />
-    <img height="165" alt="Productive Coding Time (UTC+8)" src="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/default/4-productive-time.svg" />
-  </picture>
-</div>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=iliaoke&theme=tokyonight&hide_border=true" />
-    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=iliaoke&theme=default&hide_border=true" />
-    <img height="165" alt="GitHub Streak" src="https://streak-stats.demolab.com/?user=iliaoke&theme=default&hide_border=true" />
-  </picture>
-</div>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/tokyonight/0-profile-details.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/default/0-profile-details.svg" />
-    <img width="95%" alt="GitHub Activity Graph" src="https://raw.githubusercontent.com/iliaoke/iliaoke/profile-cards/default/0-profile-details.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=iliaoke&theme=tokyonight&hide_border=true&locale=zh_Hans" />
+    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=iliaoke&theme=default&hide_border=true&locale=zh_Hans" />
+    <img height="155" alt="连续贡献统计" src="https://streak-stats.demolab.com/?user=iliaoke&theme=default&hide_border=true&locale=zh_Hans" />
   </picture>
 </div>
 

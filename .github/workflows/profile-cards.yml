@@ -31,42 +31,7 @@ jobs:
       - name: Setup latest Deno
         uses: denoland/setup-deno@main
 
-      - name: Generate GitHub Profile Summary Cards (rolling release branch)
-        env:
-          CUSTOM_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN }}
-          FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OWNER: ${{ github.repository_owner }}
-        run: |
-          git clone --branch release --depth 1 https://github.com/vn7n24fzkq/github-profile-summary-cards.git /tmp/summary-cards
-          if [ -z "$CUSTOM_TOKEN" ]; then
-            # 使用内置 GITHUB_TOKEN 时移除 GraphQL 中的 author{email} 与 email 字段，避免权限不足或空选择集语法错误
-            node -e '
-              const fs = require("fs");
-              const p = "/tmp/summary-cards/dist/index.js";
-              const src = fs.readFileSync(p, "utf8")
-                .replace(/author\s*\{\s*email\s*\}/g, "")
-                .replace(/\r?\n[ \t]+email(?=\r?\n)/g, "");
-              fs.writeFileSync(p, src);
-            '
-            export GITHUB_TOKEN="$FALLBACK_TOKEN"
-          else
-            export GITHUB_TOKEN="$CUSTOM_TOKEN"
-          fi
-
-          export INPUT_USERNAME="$OWNER"
-          export INPUT_BRANCH_NAME="main"
-          export INPUT_UTC_OFFSET="8"
-          export INPUT_TIME_ZONE="Asia/Shanghai"
-          export INPUT_EXCLUDE=""
-          export INPUT_EXCLUDE_REPOS=""
-          export INPUT_AUTO_PUSH="false"
-          export INPUT_THEME=""
-          export INPUT_ANIMATION="load"
-          export INPUT_DURATION=""
-          export INPUT_NAME=""
-          node /tmp/summary-cards/dist/index.js
-
-      - name: Generate Classic GitHub Stats & Top Languages SVGs locally
+      - name: Generate Simplified Chinese GitHub Stats & Top Languages SVGs locally
         env:
           CUSTOM_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN }}
           PAT_1: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
@@ -182,22 +147,30 @@ jobs:
               username,
               show_icons: "true",
               hide_border: "true",
+              locale: "cn",
               theme,
             });
             if (statsSvg.includes("Something went wrong")) {
               fallbackStats = fallbackStats || (await fetchFallbackStats());
-              statsSvg = renderStatsCard(fallbackStats, { show_icons: true, hide_border: true, theme });
+              statsSvg = renderStatsCard(fallbackStats, {
+                show_icons: true,
+                hide_border: true,
+                locale: "cn",
+                theme,
+              });
             }
-            fs.writeFileSync(path.join(outDir, `github-stats-${suffix}.svg`), statsSvg);
+            fs.writeFileSync(path.join(outDir, `github-stats-cn-${suffix}.svg`), statsSvg);
 
             const langsSvg = await callHandler(langsHandler, {
               username,
               layout: "compact",
               langs_count: "8",
+              hide: "unrealscript",
               hide_border: "true",
+              locale: "cn",
               theme,
             });
-            fs.writeFileSync(path.join(outDir, `top-langs-${suffix}.svg`), langsSvg);
+            fs.writeFileSync(path.join(outDir, `top-langs-cn-${suffix}.svg`), langsSvg);
           }
           EOF
 
@@ -216,6 +189,7 @@ jobs:
           import handler from "./api/index.ts";
 
           const outDir = `${Deno.env.get("GITHUB_WORKSPACE")}/profile-summary-card-output`;
+          await Deno.mkdir(outDir, { recursive: true });
           const username = Deno.env.get("OWNER")!;
 
           for (const [suffix, theme] of [["light", "flat"], ["dark", "tokyonight"]]) {
