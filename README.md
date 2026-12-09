@@ -33,9 +33,9 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,kotlin,java,c,cpp,js,ts,dart,bash,html,css,md,flutter,androidstudio,nodejs,pnpm,astro,cloudflare,vercel,netlify,nginx,docker,linux,arch,git,githubactions,vscode,ps&perline=14&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py,kotlin,java,c,cpp,js,ts,dart,bash,html,css,md,flutter,androidstudio,nodejs,pnpm,astro,cloudflare,vercel,netlify,nginx,docker,linux,arch,git,githubactions,vscode,ps&perline=14&theme=light" />
-    <img src="https://skillicons.dev/icons?i=py,kotlin,java,c,cpp,js,ts,dart,bash,html,css,md,flutter,androidstudio,nodejs,pnpm,astro,cloudflare,vercel,netlify,nginx,docker,linux,arch,git,githubactions,vscode,ps&perline=14" alt="Skill Icons" width="95%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Ckotlin%2Cjava%2Cc%2Ccpp%2Cjs%2Cts%2Cdart%2Cbash%2Chtml%2Ccss%2Cmd%2Cflutter%2Candroidstudio%2Cnodejs%2Cpnpm%2Castro%2Ccloudflare%2Cvercel%2Cnetlify%2Cnginx%2Cdocker%2Clinux%2Carch%2Cgit%2Cgithubactions%2Cvscode%2Cps&perline=14&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py%2Ckotlin%2Cjava%2Cc%2Ccpp%2Cjs%2Cts%2Cdart%2Cbash%2Chtml%2Ccss%2Cmd%2Cflutter%2Candroidstudio%2Cnodejs%2Cpnpm%2Castro%2Ccloudflare%2Cvercel%2Cnetlify%2Cnginx%2Cdocker%2Clinux%2Carch%2Cgit%2Cgithubactions%2Cvscode%2Cps&perline=14&theme=light" />
+    <img src="https://skillicons.dev/icons?i=py%2Ckotlin%2Cjava%2Cc%2Ccpp%2Cjs%2Cts%2Cdart%2Cbash%2Chtml%2Ccss%2Cmd%2Cflutter%2Candroidstudio%2Cnodejs%2Cpnpm%2Castro%2Ccloudflare%2Cvercel%2Cnetlify%2Cnginx%2Cdocker%2Clinux%2Carch%2Cgit%2Cgithubactions%2Cvscode%2Cps&perline=14" alt="Skill Icons" />
   </picture>
 </div>
 
