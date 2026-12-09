@@ -17,8 +17,8 @@ permissions:
   contents: write
 
 jobs:
-  sync-blog:
-    name: Update README with latest blog posts
+  sync-readme:
+    name: Sync blog posts & open-source PRs in README
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -31,6 +31,158 @@ jobs:
           feed_list: "https://blog.liao-ke.com/rss.xml"
           max_post_count: "5"
           commit_message: "chore: update latest blog posts in README"
+
+      - name: Sync external Open-Source PRs in README
+        env:
+          GITHUB_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          cat << 'EOF' > /tmp/sync-prs.mjs
+          import fs from "node:fs";
+
+          const OWNER = process.env.OWNER;
+          const TOKEN = process.env.GITHUB_TOKEN || "";
+          const headers = {
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "profile-pr-sync",
+            ...(TOKEN ? { "Authorization": `Bearer ${TOKEN}` } : {}),
+          };
+
+          async function ghJson(url) {
+            const res = await fetch(url, { headers });
+            if (!res.ok) throw new Error(`GitHub API ${res.status}: ${url}`);
+            return res.json();
+          }
+
+          function formatStars(n) {
+            if (n >= 1000) return `${(n / 1000).toFixed(1)}k`;
+            if (n >= 10) return `${Math.floor(n / 10) * 10}+`;
+            return `${n}`;
+          }
+
+          function escapeMd(str) {
+            return str.replace(/\|/g, "\\|").replace(/\r?\n/g, " ").trim();
+          }
+
+          const [mergedData, openData] = await Promise.all([
+            ghJson(`https://api.github.com/search/issues?q=type:pr+author:${OWNER}+-user:${OWNER}+is:merged&per_page=50`),
+            ghJson(`https://api.github.com/search/issues?q=type:pr+author:${OWNER}+-user:${OWNER}+is:open&per_page=50`),
+          ]);
+
+          const allItems = [
+            ...mergedData.items.map((i) => ({ ...i, prState: "merged" })),
+            ...openData.items.map((i) => ({ ...i, prState: "open" })),
+          ];
+
+          const uniqueRepoUrls = [...new Set(allItems.map((i) => i.repository_url))];
+          const repoMap = new Map();
+          await Promise.all(
+            uniqueRepoUrls.map(async (u) => {
+              const r = await ghJson(u);
+              repoMap.set(u, {
+                fullName: r.full_name,
+                htmlUrl: r.html_url,
+                stars: r.stargazers_count || 0,
+              });
+            })
+          );
+
+          const DIRECTORY_REPOS = new Set(["timqian/chinese-independent-blogs"]);
+          const enriched = allItems.map((item) => {
+            const repo = repoMap.get(item.repository_url);
+            const dateStr = (item.closed_at || item.created_at || "").slice(0, 10);
+            return {
+              repoName: repo.fullName,
+              repoUrl: repo.htmlUrl,
+              stars: repo.stars,
+              number: item.number,
+              title: item.title,
+              url: item.html_url,
+              prState: item.prState,
+              date: dateStr,
+              isDirRepo: DIRECTORY_REPOS.has(repo.fullName),
+            };
+          });
+
+          enriched.sort((a, b) => {
+            if (a.isDirRepo !== b.isDirRepo) return a.isDirRepo ? 1 : -1;
+            const scoreA = (a.prState === "merged" ? 1.6 : 1.0) * Math.log10(Math.max(10, a.stars)) + (new Date(a.date).getTime() / 1e13);
+            const scoreB = (b.prState === "merged" ? 1.6 : 1.0) * Math.log10(Math.max(10, b.stars)) + (new Date(b.date).getTime() / 1e13);
+            return scoreB - scoreA;
+          });
+
+          const topList = [];
+          const restList = [];
+          const perRepoSeen = new Map();
+          for (const item of enriched) {
+            const seen = perRepoSeen.get(item.repoName) || 0;
+            if (!item.isDirRepo && topList.length < 8 && seen < 2) {
+              topList.push(item);
+              perRepoSeen.set(item.repoName, seen + 1);
+            } else {
+              restList.push(item);
+            }
+          }
+
+          function renderRow(p) {
+            const starLabel = encodeURIComponent(`★ ${formatStars(p.stars)}`);
+            const starBadge = `<img src="https://img.shields.io/badge/-${starLabel}-F59E0B?style=flat-square" alt="★ ${formatStars(p.stars)}" />`;
+            const stateBadge =
+              p.prState === "merged"
+                ? `<img src="https://img.shields.io/badge/-Merged-8957E5?style=flat-square&logo=git&logoColor=white" alt="Merged" />`
+                : `<img src="https://img.shields.io/github/pulls/detail/state/${p.repoName}/${p.number}?style=flat-square&label=PR" alt="Open" />`;
+            return `| [**${p.repoName}**](${p.repoUrl}) ${starBadge} | [**#${p.number}** ${escapeMd(p.title)}](${p.url}) | <a href="${p.url}">${stateBadge}</a> |`;
+          }
+
+          const mergedCount = mergedData.total_count;
+          const openCount = openData.total_count;
+          const repoCount = new Set(enriched.map((e) => e.repoName)).size;
+
+          const lines = [
+            `<p>`,
+            `  <a href="https://github.com/pulls?q=is%3Apr+author%3A${OWNER}+-user%3A${OWNER}+is%3Amerged"><img src="https://img.shields.io/badge/%E5%B7%B2%E5%90%88%E5%85%A5%E5%A4%96%E9%83%A8%20PR-${mergedCount}%20Merged-8957E5?style=flat-square&logo=git&logoColor=white" alt="Merged PRs" /></a>`,
+            `  <a href="https://github.com/pulls?q=is%3Apr+author%3A${OWNER}+-user%3A${OWNER}+is%3Aopen"><img src="https://img.shields.io/badge/%E8%BF%9B%E8%A1%8C%E4%B8%AD%E5%A4%96%E9%83%A8%20PR-${openCount}%20Open-238636?style=flat-square&logo=github&logoColor=white" alt="Open PRs" /></a>`,
+            `  <img src="https://img.shields.io/badge/%E8%B4%A1%E7%8C%AE%E5%BC%80%E6%BA%90%E4%BB%93%E5%BA%93-${repoCount}%20Repos-2563EB?style=flat-square" alt="Contributed Repos" />`,
+            `</p>`,
+            ``,
+            `| 开源项目 | Pull Request 贡献内容 | 状态 |`,
+            `| :--- | :--- | :---: |`,
+            ...topList.map(renderRow),
+          ];
+
+          if (restList.length > 0) {
+            lines.push(
+              ``,
+              `<details>`,
+              `  <summary>📂 <b>展开查看其余 ${restList.length} 条外部开源 PR 记录（共 ${enriched.length} 条）</b></summary>`,
+              `  <br />`,
+              ``,
+              `| 开源项目 | Pull Request 贡献内容 | 状态 |`,
+              `| :--- | :--- | :---: |`,
+              ...restList.map(renderRow),
+              ``,
+              `</details>`
+            );
+          }
+
+          const readme = fs.readFileSync("README.md", "utf8");
+          const updated = readme.replace(
+            /<!-- PR-LIST:START -->[\s\S]*?<!-- PR-LIST:END -->/,
+            `<!-- PR-LIST:START -->\n${lines.join("\n")}\n<!-- PR-LIST:END -->`
+          );
+          if (updated !== readme) {
+            fs.writeFileSync("README.md", updated);
+          }
+          EOF
+
+          node /tmp/sync-prs.mjs
+          if ! git diff --quiet README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "chore: update external open-source PRs in README"
+            git push
+          fi
 
   generate-assets:
     name: Build & deploy all profile SVGs to output branch
