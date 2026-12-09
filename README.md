@@ -96,6 +96,7 @@
 
 | 项目仓库 | 技术标签 | 简介 |
 | :--- | :--- | :--- |
+| 🔓 [**AntiGravity-Unlocked**](https://github.com/iliaoke/AntiGravity-Unlocked) | `JavaScript` `Node.js` `Cross-Platform` | 跨平台 Google Antigravity 全客户端地区限制解锁工具，支持 Windows 11、macOS 与 Linux / WSL2（覆盖桌面端、agy CLI、VSCode 扩展与 Remote SSH） |
 | 🤖 [**AutoGlm**](https://github.com/iliaoke/AutoGlm) | `Kotlin` `Chaquopy` `Python` `AI` | 通过 Chaquopy 将 Python AI GUI Agent 嵌入 Android 原生应用，实现手机端操控自动化 |
 | 🌐 [**page-agent**](https://github.com/iliaoke/page-agent) | `JavaScript` `Browser Agent` | 面向网页端交互与 DOM 自动化的浏览器 AI Agent 改进实践 |
 | 📦 [**Download-Helper**](https://github.com/iliaoke/Download-Helper) | `GitHub Actions` `CI/CD` | 利用 GitHub Actions 云端网络环境下载高网络要求的大文件，自动分卷并发布至 Releases 中转下载 |
