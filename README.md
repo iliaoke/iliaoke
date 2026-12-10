@@ -58,7 +58,7 @@
 <!-- PR-LIST:START -->
 <p>
   <a href="https://github.com/pulls?q=is%3Apr+author%3Ailiaoke+-user%3Ailiaoke+is%3Amerged"><img src="https://img.shields.io/badge/%E5%B7%B2%E5%90%88%E5%85%A5%E5%A4%96%E9%83%A8%20PR-11%20Merged-8957E5?style=flat-square&logo=git&logoColor=white" alt="Merged PRs" /></a>
-  <a href="https://github.com/pulls?q=is%3Apr+author%3Ailiaoke+-user%3Ailiaoke+is%3Aopen"><img src="https://img.shields.io/badge/%E8%BF%9B%E8%A1%8C%E4%B8%AD%E5%A4%96%E9%83%A8%20PR-4%20Open-238636?style=flat-square&logo=github&logoColor=white" alt="Open PRs" /></a>
+  <a href="https://github.com/pulls?q=is%3Apr+author%3Ailiaoke+-user%3Ailiaoke+is%3Aopen"><img src="https://img.shields.io/badge/%E8%BF%9B%E8%A1%8C%E4%B8%AD%E5%A4%96%E9%83%A8%20PR-3%20Open-238636?style=flat-square&logo=github&logoColor=white" alt="Open PRs" /></a>
   <img src="https://img.shields.io/badge/%E8%B4%A1%E7%8C%AE%E5%BC%80%E6%BA%90%E4%BB%93%E5%BA%93-9%20Repos-2563EB?style=flat-square" alt="Contributed Repos" />
 </p>
 
@@ -74,18 +74,17 @@
 | [**SuperTurtleDev/gbl_root_canoe**](https://github.com/SuperTurtleDev/gbl_root_canoe) <img src="https://img.shields.io/badge/-%E2%98%85%201.3k-F59E0B?style=flat-square" alt="★ 1.3k" /> | [**#83** 添加一加15T 最后一个包含漏洞的ABL文件](https://github.com/SuperTurtleDev/gbl_root_canoe/pull/83) | <a href="https://github.com/SuperTurtleDev/gbl_root_canoe/pull/83"><img src="https://img.shields.io/badge/-Merged-8957E5?style=flat-square&logo=git&logoColor=white" alt="Merged" /></a> |
 
 <details>
-  <summary>📂 <b>展开查看其余 7 条外部开源 PR 记录（共 15 条）</b></summary>
+  <summary>📂 <b>展开查看其余 6 条外部开源 PR 记录（共 14 条）</b></summary>
   <br />
 
 | 开源项目 | Pull Request 贡献内容 | 状态 |
 | :--- | :--- | :---: |
 | [**SuperTurtleDev/gbl_root_canoe**](https://github.com/SuperTurtleDev/gbl_root_canoe) <img src="https://img.shields.io/badge/-%E2%98%85%201.3k-F59E0B?style=flat-square" alt="★ 1.3k" /> | [**#44** fix: adapt WebUI to APatch](https://github.com/SuperTurtleDev/gbl_root_canoe/pull/44) | <a href="https://github.com/SuperTurtleDev/gbl_root_canoe/pull/44"><img src="https://img.shields.io/badge/-Merged-8957E5?style=flat-square&logo=git&logoColor=white" alt="Merged" /></a> |
 | [**maillab/cloud-mail**](https://github.com/maillab/cloud-mail) <img src="https://img.shields.io/badge/-%E2%98%85%2016.9k-F59E0B?style=flat-square" alt="★ 16.9k" /> | [**#664** feat: 新增邮件转发至自定义 Worker 功能并支持转发规则按收件邮箱匹配与子邮箱转发控制](https://github.com/maillab/cloud-mail/pull/664) | <a href="https://github.com/maillab/cloud-mail/pull/664"><img src="https://img.shields.io/github/pulls/detail/state/maillab/cloud-mail/664?style=flat-square&label=PR" alt="Open" /></a> |
-| [**bmax121/APatch**](https://github.com/bmax121/APatch) <img src="https://img.shields.io/badge/-%E2%98%85%208.3k-F59E0B?style=flat-square" alt="★ 8.3k" /> | [**#1723** feat: add confirmation dialog for reboot after KernelPatch update](https://github.com/bmax121/APatch/pull/1723) | <a href="https://github.com/bmax121/APatch/pull/1723"><img src="https://img.shields.io/github/pulls/detail/state/bmax121/APatch/1723?style=flat-square&label=PR" alt="Open" /></a> |
 | [**mitschud/DirtyFrag**](https://github.com/mitschud/DirtyFrag) <img src="https://img.shields.io/badge/-%E2%98%85%201.7k-F59E0B?style=flat-square" alt="★ 1.7k" /> | [**#211** feat: support APatch SU manager and runtime app-list permission](https://github.com/mitschud/DirtyFrag/pull/211) | <a href="https://github.com/mitschud/DirtyFrag/pull/211"><img src="https://img.shields.io/github/pulls/detail/state/mitschud/DirtyFrag/211?style=flat-square&label=PR" alt="Open" /></a> |
 | [**osamaassolimany-ui/TimerRoot**](https://github.com/osamaassolimany-ui/TimerRoot) <img src="https://img.shields.io/badge/-%E2%98%85%2010%2B-F59E0B?style=flat-square" alt="★ 10+" /> | [**#2** feat(app): Support APatch manager](https://github.com/osamaassolimany-ui/TimerRoot/pull/2) | <a href="https://github.com/osamaassolimany-ui/TimerRoot/pull/2"><img src="https://img.shields.io/github/pulls/detail/state/osamaassolimany-ui/TimerRoot/2?style=flat-square&label=PR" alt="Open" /></a> |
-| [**timqian/chinese-independent-blogs**](https://github.com/timqian/chinese-independent-blogs) <img src="https://img.shields.io/badge/-%E2%98%85%2024.7k-F59E0B?style=flat-square" alt="★ 24.7k" /> | [**#2183** 更新我的博客的rss链接](https://github.com/timqian/chinese-independent-blogs/pull/2183) | <a href="https://github.com/timqian/chinese-independent-blogs/pull/2183"><img src="https://img.shields.io/badge/-Merged-8957E5?style=flat-square&logo=git&logoColor=white" alt="Merged" /></a> |
-| [**timqian/chinese-independent-blogs**](https://github.com/timqian/chinese-independent-blogs) <img src="https://img.shields.io/badge/-%E2%98%85%2024.7k-F59E0B?style=flat-square" alt="★ 24.7k" /> | [**#2179** 添加LiaoKe的博客](https://github.com/timqian/chinese-independent-blogs/pull/2179) | <a href="https://github.com/timqian/chinese-independent-blogs/pull/2179"><img src="https://img.shields.io/badge/-Merged-8957E5?style=flat-square&logo=git&logoColor=white" alt="Merged" /></a> |
+| [**timqian/chinese-independent-blogs**](https://github.com/timqian/chinese-independent-blogs) <img src="https://img.shields.io/badge/-%E2%98%85%2024.8k-F59E0B?style=flat-square" alt="★ 24.8k" /> | [**#2183** 更新我的博客的rss链接](https://github.com/timqian/chinese-independent-blogs/pull/2183) | <a href="https://github.com/timqian/chinese-independent-blogs/pull/2183"><img src="https://img.shields.io/badge/-Merged-8957E5?style=flat-square&logo=git&logoColor=white" alt="Merged" /></a> |
+| [**timqian/chinese-independent-blogs**](https://github.com/timqian/chinese-independent-blogs) <img src="https://img.shields.io/badge/-%E2%98%85%2024.8k-F59E0B?style=flat-square" alt="★ 24.8k" /> | [**#2179** 添加LiaoKe的博客](https://github.com/timqian/chinese-independent-blogs/pull/2179) | <a href="https://github.com/timqian/chinese-independent-blogs/pull/2179"><img src="https://img.shields.io/badge/-Merged-8957E5?style=flat-square&logo=git&logoColor=white" alt="Merged" /></a> |
 
 </details>
 <!-- PR-LIST:END -->
