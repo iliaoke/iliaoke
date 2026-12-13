@@ -19,7 +19,7 @@
 
 ### 👋 关于我 / About Me
 
-- 🎓 **HUTB** 在读大学生，热爱跨领域技术探索的 **Curious Technologist**
+- 🎓 **HUTB** 在读本科大学生，热爱跨领域技术探索的 **Curious Technologist**
 - 📱 **Android & 内核生态**：熟悉 Magisk / KernelSU / **APatch** 原理与模块开发（贡献过 `gbl_root_canoe` 兼容修复 PR 与越狱模式完善），折腾 **GKI 内核编译与 Backport**、类原生 ROM / Recovery 编译，以及 Kotlin + **Chaquopy**（Android 内嵌 Python）/ Flutter 跨平台开发
 - 🌐 **网络工程与自建服务**：深入折腾 **OpenWrt / RouterOS / iKuai** 软路由、**802.1Q VLAN 单线复用**、校园网防检测（TTL / nftables）、异地 Mesh 组网（ZeroTier / Tailscale / EasyTier）、Mihomo / Sing-box、Nginx 及 **OBS + MediaMTX** 自建低延迟推流
 - ☁️ **Serverless & 全栈建站**：熟悉 **Astro / Hugo / Hexo** 静态站点架构二开，重度使用 **GitHub Actions** 云编译与 **Cloudflare 全家桶**（Workers / Pages / KV / D1 / R2 / Email Routing / GeoDNS 分流）构建 OAuth 认证、Telegram AI Bot 等无状态服务
