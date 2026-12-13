@@ -6,7 +6,7 @@
 </a>
 
 <p>
-  <!-- BLOG-COUNT:START --><a href="https://blog.liao-ke.com"><img src="https://img.shields.io/badge/Blog-blog.liao--ke.com%20(29%20%E7%AF%87%20%C2%B7%2034%2C894%20%E5%AD%97)-FF5722?style=flat-square&logo=astro&logoColor=white" alt="Blog" /></a><!-- BLOG-COUNT:END -->
+  <!-- BLOG-COUNT:START --><a href="https://blog.liao-ke.com"><img src="https://img.shields.io/badge/Blog-blog.liao--ke.com%20(29%20%E7%AF%87%20%C2%B7%2042%2C807%20%E5%AD%97)-FF5722?style=flat-square&logo=astro&logoColor=white" alt="Blog" /></a><!-- BLOG-COUNT:END -->
   <a href="https://blog.liao-ke.com/rss.xml"><img src="https://img.shields.io/badge/RSS-%E8%AE%A2%E9%98%85%E6%9B%B4%E6%96%B0-FFA500?style=flat-square&logo=rss&logoColor=white" alt="RSS" /></a>
   <img src="https://img.shields.io/badge/School-HUTB-2563EB?style=flat-square" alt="HUTB" />
   <a href="https://qm.qq.com/q/cIB4E2ldFC"><img src="https://img.shields.io/badge/QQ-Contact%20Me-12B7F5?style=flat-square&logo=tencentqq&logoColor=white" alt="QQ" /></a>
