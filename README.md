@@ -6,7 +6,7 @@
 </a>
 
 <p>
-  <a href="https://blog.liao-ke.com"><img src="https://img.shields.io/badge/Blog-blog.liao--ke.com-FF5722?style=flat-square&logo=astro&logoColor=white" alt="Blog" /></a>
+  <!-- BLOG-COUNT:START --><a href="https://blog.liao-ke.com"><img src="https://img.shields.io/badge/Blog-blog.liao--ke.com%20(27%20Posts)-FF5722?style=flat-square&logo=astro&logoColor=white" alt="Blog" /></a><!-- BLOG-COUNT:END -->
   <a href="https://blog.liao-ke.com/rss.xml"><img src="https://img.shields.io/badge/RSS-%E8%AE%A2%E9%98%85%E6%9B%B4%E6%96%B0-FFA500?style=flat-square&logo=rss&logoColor=white" alt="RSS" /></a>
   <img src="https://img.shields.io/badge/School-HUTB-2563EB?style=flat-square" alt="HUTB" />
   <a href="https://qm.qq.com/q/cIB4E2ldFC"><img src="https://img.shields.io/badge/QQ-Contact%20Me-12B7F5?style=flat-square&logo=tencentqq&logoColor=white" alt="QQ" /></a>
@@ -96,12 +96,12 @@
 
 | 项目仓库 | 技术标签 | 简介 |
 | :--- | :--- | :--- |
-| 🔓 [**AntiGravity-Unlocked**](https://github.com/iliaoke/AntiGravity-Unlocked) | `JavaScript` `Node.js` `Cross-Platform` | 跨平台 Google Antigravity 全客户端地区限制解锁工具，支持 Windows 11、macOS 与 Linux / WSL2（覆盖桌面端、agy CLI、VSCode 扩展与 Remote SSH） |
-| 🤖 [**AutoGlm**](https://github.com/iliaoke/AutoGlm) | `Kotlin` `Chaquopy` `Python` `AI` | 通过 Chaquopy 将 Python AI GUI Agent 嵌入 Android 原生应用，实现手机端操控自动化 |
-| 🌐 [**page-agent**](https://github.com/iliaoke/page-agent) | `JavaScript` `Browser Agent` | 面向网页端交互与 DOM 自动化的浏览器 AI Agent 改进实践 |
-| 📦 [**Download-Helper**](https://github.com/iliaoke/Download-Helper) | `GitHub Actions` `CI/CD` | 利用 GitHub Actions 云端网络环境下载高网络要求的大文件，自动分卷并发布至 Releases 中转下载 |
-| 🔧 [**KernelPatch-action**](https://github.com/iliaoke/KernelPatch-action) | `Python` `Kernel` `Actions` | 基于 GitHub Actions 的 Android 内核 / KernelPatch 自动化修补与构建工作流 |
-| ✍️ [**BlogWriter**](https://github.com/iliaoke/BlogWriter) | `Kotlin` `Android` `Blog` | 专为个人静态博客打造的移动端写作与发布客户端 |
+| 🔓 [**AntiGravity-Unlocked**](https://github.com/iliaoke/AntiGravity-Unlocked) <img src="https://img.shields.io/github/stars/iliaoke/AntiGravity-Unlocked?style=flat-square&label=%E2%98%85&color=F59E0B" alt="Stars" /> | `JavaScript` `Node.js` `Cross-Platform` | 跨平台 Google Antigravity 全客户端地区限制解锁工具，支持 Windows 11、macOS 与 Linux / WSL2（覆盖桌面端、agy CLI、VSCode 扩展与 Remote SSH） |
+| 🤖 [**AutoGlm**](https://github.com/iliaoke/AutoGlm) <img src="https://img.shields.io/github/stars/iliaoke/AutoGlm?style=flat-square&label=%E2%98%85&color=F59E0B" alt="Stars" /> | `Kotlin` `Chaquopy` `Python` `AI` | 通过 Chaquopy 将 Python AI GUI Agent 嵌入 Android 原生应用，实现手机端操控自动化 |
+| 🌐 [**page-agent**](https://github.com/iliaoke/page-agent) <img src="https://img.shields.io/github/stars/iliaoke/page-agent?style=flat-square&label=%E2%98%85&color=F59E0B" alt="Stars" /> | `JavaScript` `Browser Agent` | 面向网页端交互与 DOM 自动化的浏览器 AI Agent 改进实践 |
+| 📦 [**Download-Helper**](https://github.com/iliaoke/Download-Helper) <img src="https://img.shields.io/github/stars/iliaoke/Download-Helper?style=flat-square&label=%E2%98%85&color=F59E0B" alt="Stars" /> | `GitHub Actions` `CI/CD` | 利用 GitHub Actions 云端网络环境下载高网络要求的大文件，自动分卷并发布至 Releases 中转下载 |
+| 🔧 [**KernelPatch-action**](https://github.com/iliaoke/KernelPatch-action) <img src="https://img.shields.io/github/stars/iliaoke/KernelPatch-action?style=flat-square&label=%E2%98%85&color=F59E0B" alt="Stars" /> | `Python` `Kernel` `Actions` | 基于 GitHub Actions 的 Android 内核 / KernelPatch 自动化修补与构建工作流 |
+| ✍️ [**BlogWriter**](https://github.com/iliaoke/BlogWriter) <img src="https://img.shields.io/github/stars/iliaoke/BlogWriter?style=flat-square&label=%E2%98%85&color=F59E0B" alt="Stars" /> | `Kotlin` `Android` `Blog` | 专为个人静态博客打造的移动端写作与发布客户端 |
 
 ---
 

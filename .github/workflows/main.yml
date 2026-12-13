@@ -166,10 +166,23 @@ jobs:
           }
 
           const readme = fs.readFileSync("README.md", "utf8");
-          const updated = readme.replace(
+          let updated = readme.replace(
             /<!-- PR-LIST:START -->[\s\S]*?<!-- PR-LIST:END -->/,
             `<!-- PR-LIST:START -->\n${lines.join("\n")}\n<!-- PR-LIST:END -->`
           );
+          try {
+            const rssRes = await fetch("https://blog.liao-ke.com/rss.xml");
+            if (rssRes.ok) {
+              const rssText = await rssRes.text();
+              const postCount = (rssText.match(/<item>/g) || []).length;
+              if (postCount > 0) {
+                const blogBadge = `<!-- BLOG-COUNT:START --><a href="https://blog.liao-ke.com"><img src="https://img.shields.io/badge/Blog-blog.liao--ke.com%20(${postCount}%20Posts)-FF5722?style=flat-square&logo=astro&logoColor=white" alt="Blog" /></a><!-- BLOG-COUNT:END -->`;
+                updated = updated.replace(/<!-- BLOG-COUNT:START -->[\s\S]*?<!-- BLOG-COUNT:END -->/, blogBadge);
+              }
+            }
+          } catch (e) {
+            console.warn("Skip blog count update:", e.message);
+          }
           if (updated !== readme) {
             fs.writeFileSync("README.md", updated);
           }
