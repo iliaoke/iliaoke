@@ -137,13 +137,13 @@
 
 ---
 
-### 👾 贡献吃豆人 / Pac-Man Contribution Graph
+### 🧱 贡献打砖块 / Breakout Contribution Graph
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/pacman-contribution-graph-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/pacman-contribution-graph.svg" />
-    <img alt="Pac-Man contribution graph animation" src="https://raw.githubusercontent.com/iliaoke/iliaoke/output/pacman-contribution-graph.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/breakout-contribution-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/iliaoke/iliaoke/output/breakout-contribution-graph.svg" />
+    <img alt="Breakout contribution graph animation" src="https://raw.githubusercontent.com/iliaoke/iliaoke/output/breakout-contribution-graph.svg" width="100%" />
   </picture>
 </div>
 
